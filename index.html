@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dia Misterioso</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        height: 100vh;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
+                    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        max-width: 400px;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        background: #ff4d6d;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ff1e4d;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    #hora {
+        font-size: 40px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    #botaoSecreto {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    #final {
+        font-size: 24px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login">
+        <h1>Dia Misterioso</h1>
+        <p>Você sabe que algo está chegando...</p>
+        <p>Mas só quem sabe a senha pode descobrir.</p>
+
+        <input type="password" id="senha" placeholder="Digite a senha">
+        <br>
+        <button onclick="verificarSenha()">Entrar</button>
+        <br>
+        <button onclick="mostrarDica()">Dica</button>
+        <p id="dicaTexto" class="hidden"></p>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div id="conteudo" class="hidden">
+        <h2>Você chegou até aqui...</h2>
+
+        <p>Existe um momento sendo preparado pra você.</p>
+        <p>E ele começa às:</p>
+
+        <div id="hora">16:00</div>
+
+        <p style="margin-top:20px;">
+            No dia certo... você vai entender tudo ❤️
+        </p>
+    </div>
+
+    <!-- FINAL -->
+    <div id="final" class="hidden">
+        <p>Agora você entendeu...</p>
+        <p>Eu pensei em cada detalhe disso.</p>
+        <p>E só tem uma coisa que falta...</p>
+
+        <h2>Quer namorar comigo? ❤️</h2>
+    </div>
+
+</div>
+
+<!-- BOTÃO SECRETO -->
+<div id="botaoSecreto" onclick="mostrarFinal()"></div>
+
+<script>
+function verificarSenha() {
+    let senha = document.getElementById("senha").value;
+
+    if (senha === "0101") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("conteudo").classList.remove("hidden");
+    } else {
+        alert("Senha incorreta...");
+    }
+}
+
+function mostrarDica() {
+    let dica = document.getElementById("dicaTexto");
+    dica.classList.remove("hidden");
+    dica.innerText = "Dica: o dia que tudo começou...";
+}
+
+function mostrarFinal() {
+    document.getElementById("conteudo").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
